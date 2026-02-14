@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayushi aka Baby Darling 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+height:100vh;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+background:linear-gradient(rgba(0,0,30,0.9),rgba(0,0,60,1));
+}
+
+/* Background */
+.star{
+position:absolute;
+width:2px;height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.3;}to{opacity:1;}}
+
+.shooting{
+position:absolute;
+width:3px;height:3px;
+background:white;
+box-shadow:0 0 10px white;
+animation:shoot 2s linear forwards;
+}
+@keyframes shoot{
+0%{transform:translate(0,0);}
+100%{transform:translate(400px,200px);opacity:0;}
+}
+
+.moon{
+position:absolute;
+top:60px;
+right:80px;
+width:120px;height:120px;
+border-radius:50%;
+background:radial-gradient(circle at 30% 30%, #fff, #ddd, #bbb);
+box-shadow:0 0 60px rgba(255,255,255,0.8);
+animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+from{box-shadow:0 0 30px rgba(255,255,255,0.5);}
+to{box-shadow:0 0 100px rgba(255,255,255,1);}
+}
+
+.constellation{
+position:absolute;
+top:160px;
+left:50%;
+transform:translateX(-50%);
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#ffccff;
+text-shadow:0 0 15px #ff66ff,0 0 35px #ff1493;
+animation:pulse 2s infinite alternate;
+}
+@keyframes pulse{from{opacity:0.6;}to{opacity:1;}}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+width:90%;
+max-width:430px;
+box-shadow:0 0 40px rgba(255,255,255,0.25);
+animation:fade 0.8s ease;
+position:relative;
+}
+@keyframes fade{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+
+button{
+padding:10px 22px;
+margin:8px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4d88,#ff0066);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+.page{display:none;}
+.active{display:block;}
+
+.shake{animation:shake 0.5s;}
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-10px);}
+50%{transform:translateX(10px);}
+75%{transform:translateX(-10px);}
+100%{transform:translateX(0);}
+}
+
+.popup{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+background:#ff4d88;
+padding:12px 20px;
+border-radius:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+animation:popupFade 3s forwards;
+}
+@keyframes popupFade{
+0%{opacity:0;transform:translateX(-50%) translateY(20px);}
+20%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;transform:translateX(-50%) translateY(-20px);}
+}
+
+.letter{
+margin-top:20px;
+background:white;
+color:#ff0066;
+padding:20px;
+border-radius:15px;
+min-height:120px;
+display:none;
+font-size:14px;
+white-space:pre-line;
+}
+
+.kiss{
+position:absolute;
+font-size:24px;
+animation:float 4s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+<div class="constellation">Ayushi aka Baby Darling ✨</div>
+
+<script>
+for(let i=0;i<150;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+setInterval(()=>{
+let sh=document.createElement("div");
+sh.className="shooting";
+sh.style.left=Math.random()*50+"vw";
+sh.style.top=Math.random()*50+"vh";
+document.body.appendChild(sh);
+setTimeout(()=>sh.remove(),2000);
+},4000);
+
+function nextPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+let funnyMessages=[
+"System crash 💥 Wrong love answer 😂",
+"Think again Baby Darling 😌",
+"Penalty: 1 hug owed 🤗",
+"Ayushi.exe stopped working 😭",
+"Wrong universe 🌌",
+"Retry before I steal chocolates 🍫",
+"Love algorithm failed 💖",
+"Almost… but no 😂",
+"Memory corrupted 😏",
+"Not even close princess 👑"
+];
+
+function wrong(btn){
+let card=btn.closest('.card');
+card.classList.add('shake');
+
+let popup=document.createElement("div");
+popup.className="popup";
+popup.innerText=funnyMessages[Math.floor(Math.random()*funnyMessages.length)];
+document.body.appendChild(popup);
+
+setTimeout(()=>popup.remove(),3000);
+setTimeout(()=>card.classList.remove('shake'),500);
+}
+
+function correct(next){ nextPage(next); }
+
+/* Love Letter */
+function openLetter(){
+let letter=document.getElementById("letter");
+letter.style.display="block";
+let text=`Dearest Ayushi,
+
+I’m writing this because honestly, bata rahi hoon, I can't look at you for more than five seconds without smiling like an idiot, and it’s making it hard to concentrate on anything else.
+People often ask me why I’m always so happy, and I just tell them, "Because I have a Baby Darling who makes me laugh but sometimes khoon khaul jata hai but okay" Seriously, yaar, they are just jealous. Especially Guneet and Utkrisht.
+They see how you look at me, and they realize they have absolutely no chance of finding something this special. Let them hate! 
+They are just jealous that a senior got the best junior in the whole world. Jalne waale jalte rahenge!
+Being your senior was great, but being your boyfriend is an absolute honor. You are the funniest, cutest, and most beautiful person I know. You manage to make my heart skip a beat and my brain turn into mush at the same time. Sach mein, tum kamaal ho.
+Just promise me that no matter how many people get jealous, or how annoying I get, you’ll always be my Baby Darling.
+
+Love you endlessly,
+Kalpana`;
+
+let i=0;
+letter.innerHTML="";
+function type(){
+if(i<text.length){
+letter.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,20);
+}}
+type();
+}
+
+function moveNo(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+function showFinal(){
+nextPage('finalLove');
+for(let i=0;i<40;i++){
+let kiss=document.createElement("div");
+kiss.className="kiss";
+kiss.innerText="😘";
+kiss.style.left=Math.random()*100+"vw";
+kiss.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(kiss);
+}
+}
+</script>
+
+<!-- INTRO -->
+<div id="intro" class="card page active">
+<h1 style="font-family:'Great Vibes';font-size:40px;">Hey Baby Darling 💖</h1>
+<p>Ready to start our love quiz?</p>
+<button onclick="nextPage('q1')">Start 💘</button>
+</div>
+
+<!-- QUESTIONS -->
+<div id="q1" class="card page">
+<h3>1) When we first met?</h3>
+<button onclick="wrong(this)">12 March</button>
+<button onclick="wrong(this)">1 January</button>
+<button onclick="correct('q2')">24 April</button>
+<button onclick="wrong(this)">5 May</button>
+</div>
+
+<div id="q2" class="card page">
+<h3>2) What we love the most doing together?</h3>
+<button onclick="wrong(this)">Studying</button>
+<button onclick="correct('q3')">Gossips</button>
+<button onclick="wrong(this)">Fighting</button>
+<button onclick="wrong(this)">Sleeping</button>
+</div>
+
+<div id="q3" class="card page">
+<h3>3) Fav feature I like of you? 😏</h3>
+<button onclick="wrong(this)">Your eyes</button>
+<button onclick="wrong(this)">Your smile</button>
+<button onclick="correct('q4')">Your Heart ka upar ki skin and fat 😈🔥💦</button>
+<button onclick="wrong(this)">Your hair</button>
+</div>
+
+<div id="q4" class="card page">
+<h3>4) Our favorite memory?</h3>
+<button onclick="wrong(this)">Library</button>
+<button onclick="wrong(this)">Canteen</button>
+<button onclick="correct('q5')">First long walk</button>
+<button onclick="wrong(this)">Classroom</button>
+</div>
+
+<div id="q5" class="card page">
+<h3>5) Who loves attention?</h3>
+<button onclick="wrong(this)">You</button>
+<button onclick="wrong(this)">Both</button>
+<button onclick="wrong(this)">Nobody</button>
+<button onclick="correct('q6')">Me</button>
+</div>
+
+<div id="q6" class="card page">
+<h3>6) Our favorite weapon together?</h3>
+<button onclick="correct('q7')">Love</button>
+<button onclick="wrong(this)">Silence</button>
+<button onclick="wrong(this)">Anger</button>
+<button onclick="wrong(this)">Distance</button>
+</div>
+
+<div id="q7" class="card page">
+<h3>7) Best way to end the day?</h3>
+<button onclick="wrong(this)">Text</button>
+<button onclick="correct('q8')">Video Call</button>
+<button onclick="wrong(this)">Sleep</button>
+<button onclick="wrong(this)">Ignore</button>
+</div>
+
+<div id="q8" class="card page">
+<h3>8) Who is the drama queen?</h3>
+<button onclick="wrong(this)">You</button>
+<button onclick="correct('q9')">Me</button>
+<button onclick="wrong(this)">Both</button>
+<button onclick="wrong(this)">None</button>
+</div>
+
+<div id="q9" class="card page">
+<h3>9) Our love is?</h3>
+<button onclick="wrong(this)">Temporary</button>
+<button onclick="wrong(this)">Timepass</button>
+<button onclick="wrong(this)">Confusing</button>
+<button onclick="correct('q10')">Forever</button>
+</div>
+
+<div id="q10" class="card page">
+<h3>10) What are we?</h3>
+<button onclick="correct('letterPage')">Best Friends</button>
+<button onclick="correct('letterPage')">Partners</button>
+<button onclick="correct('letterPage')">Soulmates</button>
+<button onclick="correct('letterPage')">All are correct</button>
+</div>
+
+<!-- LETTER -->
+<div id="letterPage" class="card page">
+<h2>Before anything… 💌</h2>
+<button onclick="openLetter()">Open Love Letter</button>
+<div id="letter" class="letter"></div>
+<br>
+<button onclick="nextPage('valentine')">Continue 💖</button>
+</div>
+
+<!-- VALENTINE -->
+<div id="valentine" class="card page">
+<h2>Will you be my Valentine? 💘</h2>
+<button onclick="showFinal()">Yes 💖</button>
+<button onmouseover="moveNo(this)" onclick="moveNo(this)">No 😏</button>
+</div>
+
+<!-- FINAL -->
+<div id="finalLove" class="card page">
+<h1 style="font-family:'Great Vibes';font-size:42px;">
+I love you Baby Darling,<br>my forever Valentine 💖
+</h1>
+</div>
+
+</body>
+</html>
